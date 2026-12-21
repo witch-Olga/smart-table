@@ -12,7 +12,7 @@ export function initSorting(columns) {
             order = action.dataset.value;                            // Направление заберём прямо из датасета для точности
             // @todo: #3.2 — сбросить сортировки остальных колонок
             columns.forEach(column => {                                    // Перебираем элементы (в columns у нас массив кнопок)
-                if (column !== actiond) {    // Если это не та кнопка, что нажал пользователь Старая версия: if (column.dataset.field !== action.dataset.field)
+                if (column !== action) {    // Если это не та кнопка, что нажал пользователь Старая версия: if (column.dataset.field !== action.dataset.field)
                     column.dataset.value = 'none';                        // тогда сбрасываем её в начальное состояние
                 }
             });
