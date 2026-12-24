@@ -20,7 +20,27 @@ export function initFiltering(elements, indexes) {
 
     return (data, state, action) => {
         // @todo: #4.2 — обработать очистку поля
+        if (action && action.name === 'clear') {
+            const fieldName = action.getAttribute('data-field');
+            const parent = action.parentElement;
 
+            if (parent && fieldName) {
+                // Ищем input внутри родителя по data-name, соответствующему data-field кнопки
+                const input = parent.querySelector(`[data-name="${fieldName}"]`);
+                
+                // Если не нашли по селектору, берем первый input в родителе (страховка)
+                if (!input) {
+                    const inputs = parent.querySelectorAll('input');
+                    if (inputs.length > 0) input = inputs[0];
+                }
+
+                if (input) {
+                    input.value = ''; // Очищаем поле
+                    // Важно: мы НЕ меняем объект state здесь.
+                    // Функция collectState() в main.js позже сама прочитает пустой value из DOM.
+                }
+            }
+        }
         // @todo: #4.5 — отфильтровать данные используя компаратор
         return data.filter(row => compare(row, state));
     }
